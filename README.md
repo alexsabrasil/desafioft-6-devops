@@ -998,30 +998,13 @@ Build & Push to DockerHub    SUCCESS
 Terraform Validate           SUCCESS
 ```
 
-Fluxo geral:
+## Fluxo geral da pipeline
 
-```text
-                    ┌─────────────┐
-                    │    PUSH     │
-                    │    MAIN     │
-                    └──────┬──────┘
-                           │
-             ┌─────────────┼─────────────┐
-             │             │             │
-             ▼             ▼             ▼
-           SAST          BUILD          LINT
-             │             │             │
-             └─────────────┼─────────────┘
-                           │
-                           ▼
-                         TESTS
-                           │
-                    ┌──────┴──────┐
-                    │             │
-                    ▼             ▼
-              DOCKER HUB      TERRAFORM
-              BUILD/PUSH       VALIDATE
-```
+A imagem abaixo representa o fluxo final implementado no Desafio 6:
+
+![Fluxo geral da pipeline DevOps](docs/images/fluxo-pipeline-devops.jpg)
+
+O fluxo é iniciado por um `push` na branch `main`. A pipeline executa as etapas de análise SAST, build da aplicação, lint e testes. Após a aprovação dessas verificações, são executados o build e push da imagem para o Docker Hub e a validação da infraestrutura Terraform.
 
 ---
 
